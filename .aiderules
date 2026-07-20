@@ -1,0 +1,68 @@
+# BusGo - Project Intelligence
+
+## Architecture
+- Django backend in `backend/` with apps under `backend/apps/`
+- React frontend in `frontend/src/`
+- `config/settings.py` is the single settings file (no split dev/prod yet)
+- Custom pagination class at `backend/config/pagination.py` (StandardResultsSetPagination, max 1000/page)
+
+## Key Patterns
+
+### Django Apps Structure
+Each app has: `__init__.py`, `models.py`, `serializers.py`, `views.py`, `urls.py`, `admin.py`
+
+### Permissions Pattern
+- `IsAdminUser` permission class in `apps/accounts/permissions.py`
+- Views use `get_permissions()` to return different permissions for GET vs write
+- Admin routes return all records; user routes return own records only
+
+### Redis Cache Pattern
+- All seat cache logic in `apps/schedules/cache.py`
+- Cache key: `seat_availability:{schedule_id}`
+- Invalidate on payment confirm (`invalidate_seat_cache`)
+- Add seats on booking create (`add_booked_seats_to_cache`)
+- TTL: 300s (SEAT_CACHE_TTL in settings)
+
+### Booking Flow
+1. POST `/api/bookings/` → creates Booking (status=pending) + BookedSeat records
+2. POST `/api/payments/` → calls mock gateway → if success: booking.status=confirmed + QR generated
+3. Schedule.available_seats updated only on payment success
+
+### QR Code Generation
+- Server-side: `booking.generate_qr_code()` in `apps/bookings/models.py`
+- Called from `apps/payments/views.py` on payment success
+- Stored as image in `media/tickets/qr/{booking_id}/`
+- Client-side fallback: `qrcode.react` in `BookingConfirmation.js` and `TicketView.js`
+
+### Frontend API Layer
+- `frontend/src/api/axios.js` - Axios instance with JWT interceptors + auto-refresh
+- `frontend/src/api/auth.js` - Auth functions
+- `frontend/src/api/schedules.js` - Schedule/city/route functions
+- `frontend/src/api/bookings.js` - Booking + payment functions
+
+### Admin UI Pattern
+- `AdminSidebar` component exported from `AdminDashboard.js` and imported by all admin pages
+- Each admin page uses `admin-layout` + `admin-sidebar` + `admin-content` CSS classes
+
+### CSS
+- All custom CSS in `frontend/src/index.css` (no Tailwind, pure CSS with BEM-like classes)
+- Component styles co-located in `index.css` with clearly labeled sections
+
+## Important Notes
+- The `User` model uses `email` as `USERNAME_FIELD`, not `username`
+- `REQUIRED_FIELDS` = ['username', 'first_name', 'last_name']
+- Migrations need to be created: `python manage.py makemigrations` (not included in repo)
+- Management command `create_groups` runs automatically in Docker via `docker-compose.yml`
+
+## Env Variables
+All configured via `.env` file. Key ones:
+- `POSTGRES_HOST=db` (Docker service name)
+- `REDIS_URL=redis://redis:6379/0` (Docker service name)
+- `DJANGO_SECRET_KEY` must be changed in production
+
+## Not Yet Implemented
+- Real payment gateway integration
+- Email notifications
+- Celery async tasks
+- Automated seat layout generation for buses
+- Unit/integration tests

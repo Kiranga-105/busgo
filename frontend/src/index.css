@@ -1,0 +1,223 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   BusGo Design System — Part 1: Foundation
+   ═══════════════════════════════════════════════════════════════════════════ */
+@import './index2.css';
+
+/* ── 1. Design Tokens ──────────────────────────────────────────────────── */
+:root {
+  --brand-50:  #eff6ff; --brand-100: #dbeafe; --brand-200: #bfdbfe;
+  --brand-300: #93c5fd; --brand-400: #60a5fa; --brand-500: #3b82f6;
+  --brand-600: #2563eb; --brand-700: #1d4ed8; --brand-800: #1e40af; --brand-900: #1e3a8a;
+  --accent-500: #8b5cf6; --accent-600: #7c3aed;
+  --success-50: #f0fdf4; --success-500: #22c55e; --success-600: #16a34a; --success-700: #15803d;
+  --warning-50: #fffbeb; --warning-500: #f59e0b; --warning-600: #d97706;
+  --danger-50: #fef2f2; --danger-500: #ef4444; --danger-600: #dc2626; --danger-700: #b91c1c;
+  --neutral-0: #ffffff; --neutral-50: #f8fafc; --neutral-100: #f1f5f9;
+  --neutral-200: #e2e8f0; --neutral-300: #cbd5e1; --neutral-400: #94a3b8;
+  --neutral-500: #64748b; --neutral-600: #475569; --neutral-700: #334155;
+  --neutral-800: #1e293b; --neutral-900: #0f172a;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px; --radius-xl: 20px; --radius-full: 9999px;
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 8px 28px rgba(0,0,0,0.10), 0 3px 8px rgba(0,0,0,0.06);
+  --shadow-xl: 0 20px 50px rgba(0,0,0,0.12), 0 8px 20px rgba(0,0,0,0.08);
+  --ease: cubic-bezier(0.4,0,0.2,1); --ease-out: cubic-bezier(0,0,0.2,1);
+  --duration: 150ms; --duration-md: 220ms;
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;
+}
+
+/* ── 2. Reset & Base ───────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-sans); background: var(--neutral-50); color: var(--neutral-800); line-height: 1.6; min-height: 100vh; font-size: 15px; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button, input, select, textarea { font-family: inherit; }
+
+/* ── 3. Layout ─────────────────────────────────────────────────────────── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-5); }
+.page { padding: var(--space-8) var(--space-5); min-height: calc(100vh - 68px); }
+
+/* ── 4. Typography ──────────────────────────────────────────────────────── */
+.page-title { font-size: 1.875rem; font-weight: 800; color: var(--neutral-900); letter-spacing: -0.025em; line-height: 1.2; margin-bottom: var(--space-6); }
+.page-subtitle { font-size: 0.9rem; color: var(--neutral-500); margin-top: var(--space-1); }
+.text-muted { color: var(--neutral-500); }
+.text-center { text-align: center; }
+.text-sm { font-size: 0.875rem; }
+.text-xs { font-size: 0.75rem; }
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+
+/* ── 5. Navbar ──────────────────────────────────────────────────────────── */
+.navbar {
+  background: linear-gradient(135deg, var(--brand-900) 0%, var(--brand-700) 60%, var(--brand-600) 100%);
+  height: 68px; display: flex; align-items: center; padding: 0 var(--space-8);
+  box-shadow: 0 2px 12px rgba(30,58,138,0.25); position: sticky; top: 0; z-index: 200;
+}
+.navbar-brand {
+  font-size: 1.4rem; font-weight: 800; color: white; letter-spacing: -0.03em;
+  display: flex; align-items: center; gap: var(--space-2); text-decoration: none;
+  transition: opacity var(--duration) var(--ease);
+}
+.navbar-brand:hover { opacity: 0.9; }
+.navbar-brand-icon {
+  width: 34px; height: 34px; background: rgba(255,255,255,0.18);
+  border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1rem;
+}
+.navbar-links { display: flex; gap: var(--space-2); margin-left: auto; align-items: center; }
+.navbar-link {
+  color: rgba(255,255,255,0.82); font-weight: 500; font-size: 0.9rem;
+  padding: var(--space-2) var(--space-3); border-radius: var(--radius-md);
+  transition: all var(--duration) var(--ease); letter-spacing: 0.01em;
+}
+.navbar-link:hover { color: white; background: rgba(255,255,255,0.12); }
+.navbar-btn {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+  color: white; padding: var(--space-2) var(--space-4); border-radius: var(--radius-md);
+  cursor: pointer; font-weight: 600; font-size: 0.875rem; transition: all var(--duration) var(--ease);
+}
+.navbar-btn:hover { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.35); }
+.navbar-btn-primary { background: rgba(255,255,255,0.95); color: var(--brand-800); border-color: transparent; }
+.navbar-btn-primary:hover { background: white; }
+.navbar-avatar {
+  width: 34px; height: 34px; border-radius: var(--radius-full); background: rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.85rem; color: white;
+  border: 2px solid rgba(255,255,255,0.3); cursor: pointer; transition: all var(--duration) var(--ease);
+}
+.navbar-avatar:hover { background: rgba(255,255,255,0.3); border-color: rgba(255,255,255,0.5); }
+.navbar-divider { width: 1px; height: 22px; background: rgba(255,255,255,0.2); margin: 0 var(--space-2); }
+
+/* ── 6. Buttons ─────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  padding: 0.6rem 1.35rem; border-radius: var(--radius-md); font-weight: 600; font-size: 0.9rem;
+  line-height: 1; cursor: pointer; border: none; transition: all var(--duration-md) var(--ease);
+  text-decoration: none; white-space: nowrap; position: relative; overflow: hidden; letter-spacing: 0.01em;
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-primary { background: linear-gradient(135deg, var(--brand-600) 0%, var(--brand-700) 100%); color: white; box-shadow: 0 2px 8px rgba(37,99,235,0.3); }
+.btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, var(--brand-700) 0%, var(--brand-800) 100%); box-shadow: 0 4px 14px rgba(37,99,235,0.4); transform: translateY(-1px); }
+.btn-secondary { background: var(--neutral-100); color: var(--neutral-700); border: 1.5px solid var(--neutral-200); }
+.btn-secondary:hover:not(:disabled) { background: var(--neutral-200); border-color: var(--neutral-300); }
+.btn-success { background: linear-gradient(135deg, var(--success-600) 0%, var(--success-700) 100%); color: white; box-shadow: 0 2px 8px rgba(22,163,74,0.3); }
+.btn-success:hover:not(:disabled) { box-shadow: 0 4px 14px rgba(22,163,74,0.4); transform: translateY(-1px); }
+.btn-danger { background: linear-gradient(135deg, var(--danger-600) 0%, var(--danger-700) 100%); color: white; box-shadow: 0 2px 6px rgba(220,38,38,0.25); }
+.btn-danger:hover:not(:disabled) { box-shadow: 0 4px 12px rgba(220,38,38,0.35); transform: translateY(-1px); }
+.btn-warning { background: linear-gradient(135deg, var(--warning-500) 0%, var(--warning-600) 100%); color: white; box-shadow: 0 2px 6px rgba(245,158,11,0.3); }
+.btn-warning:hover:not(:disabled) { transform: translateY(-1px); }
+.btn-outline { background: transparent; border: 1.5px solid var(--brand-600); color: var(--brand-600); }
+.btn-outline:hover:not(:disabled) { background: var(--brand-600); color: white; transform: translateY(-1px); }
+.btn-outline-neutral { background: transparent; border: 1.5px solid var(--neutral-300); color: var(--neutral-600); }
+.btn-outline-neutral:hover:not(:disabled) { background: var(--neutral-100); border-color: var(--neutral-400); }
+.btn-ghost { background: transparent; color: var(--neutral-600); border: none; }
+.btn-ghost:hover:not(:disabled) { background: var(--neutral-100); color: var(--neutral-800); }
+.btn-lg { padding: 0.8rem 2rem; font-size: 1rem; border-radius: var(--radius-lg); }
+.btn-sm { padding: 0.4rem 0.9rem; font-size: 0.8rem; border-radius: var(--radius-sm); }
+.btn-xs { padding: 0.25rem 0.6rem; font-size: 0.75rem; border-radius: var(--radius-sm); }
+.btn-full { width: 100%; }
+.btn-icon { padding: 0.5rem; aspect-ratio: 1; }
+
+/* ── 7. Cards ────────────────────────────────────────────────────────────── */
+.card { background: var(--neutral-0); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--neutral-100); padding: var(--space-6); transition: box-shadow var(--duration-md) var(--ease); }
+.card:hover { box-shadow: var(--shadow-md); }
+.card-flat { box-shadow: none; border: 1.5px solid var(--neutral-200); }
+.card-elevated { box-shadow: var(--shadow-lg); border: none; }
+.card-header { border-bottom: 1px solid var(--neutral-100); padding-bottom: var(--space-4); margin-bottom: var(--space-4); }
+.card-title { font-size: 1.05rem; font-weight: 700; color: var(--neutral-800); letter-spacing: -0.01em; }
+.card-subtitle { font-size: 0.82rem; color: var(--neutral-500); margin-top: var(--space-1); }
+
+/* ── 8. Forms ────────────────────────────────────────────────────────────── */
+.form-group { margin-bottom: 1.1rem; }
+.form-label { display: block; font-weight: 600; margin-bottom: var(--space-2); color: var(--neutral-700); font-size: 0.875rem; letter-spacing: 0.01em; }
+.form-control {
+  width: 100%; padding: 0.625rem 0.875rem; border: 1.5px solid var(--neutral-300);
+  border-radius: var(--radius-md); font-size: 0.9rem; font-family: inherit;
+  color: var(--neutral-800); background: var(--neutral-0);
+  transition: border-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease); line-height: 1.5;
+}
+.form-control:focus { outline: none; border-color: var(--brand-500); box-shadow: 0 0 0 3px rgba(59,130,246,0.12); }
+.form-control:disabled { background: var(--neutral-50); color: var(--neutral-400); cursor: not-allowed; }
+.form-control::placeholder { color: var(--neutral-400); }
+select.form-control {
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 0.75rem center; padding-right: 2.25rem; cursor: pointer;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.form-error { color: var(--danger-600); font-size: 0.8rem; margin-top: var(--space-1); display: flex; align-items: center; gap: var(--space-1); }
+.form-hint { color: var(--neutral-400); font-size: 0.8rem; margin-top: var(--space-1); }
+.input-icon-wrap { position: relative; }
+.input-icon-wrap .form-control { padding-left: 2.75rem; }
+.input-icon { position: absolute; left: 0.875rem; top: 50%; transform: translateY(-50%); color: var(--neutral-400); pointer-events: none; }
+
+/* ── 9. Alerts ───────────────────────────────────────────────────────────── */
+.alert { padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); margin-bottom: var(--space-4); font-size: 0.9rem; display: flex; align-items: flex-start; gap: var(--space-3); border: 1px solid transparent; }
+.alert-icon { font-size: 1rem; margin-top: 1px; flex-shrink: 0; }
+.alert-error { background: var(--danger-50); border-color: #fecaca; color: var(--danger-700); }
+.alert-success { background: var(--success-50); border-color: #bbf7d0; color: var(--success-700); }
+.alert-info { background: var(--brand-50); border-color: var(--brand-200); color: var(--brand-700); }
+.alert-warning { background: var(--warning-50); border-color: #fde68a; color: #92400e; }
+
+/* ── 10. Badges ──────────────────────────────────────────────────────────── */
+.badge { display: inline-flex; align-items: center; gap: var(--space-1); padding: 0.2rem 0.65rem; border-radius: var(--radius-full); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.badge-success { background: var(--success-50); color: var(--success-700); border: 1px solid #86efac; }
+.badge-warning { background: var(--warning-50); color: #92400e; border: 1px solid #fde68a; }
+.badge-danger { background: var(--danger-50); color: var(--danger-700); border: 1px solid #fca5a5; }
+.badge-info { background: var(--brand-50); color: var(--brand-700); border: 1px solid var(--brand-200); }
+.badge-secondary { background: var(--neutral-100); color: var(--neutral-600); border: 1px solid var(--neutral-200); }
+.badge-purple { background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; }
+
+/* ── 11. Tables ──────────────────────────────────────────────────────────── */
+.table-wrapper { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+thead tr { background: var(--neutral-50); }
+th { text-align: left; padding: 0.7rem 1rem; font-size: 0.72rem; font-weight: 700; color: var(--neutral-500); border-bottom: 1.5px solid var(--neutral-200); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; }
+td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--neutral-100); vertical-align: middle; color: var(--neutral-700); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr { transition: background var(--duration) var(--ease); }
+tbody tr:hover td { background: var(--neutral-50); }
+.td-mono { font-family: var(--font-mono); font-size: 0.8rem; color: var(--neutral-500); }
+
+/* ── 12. Modal ───────────────────────────────────────────────────────────── */
+.modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.6); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 500; padding: var(--space-4); animation: fadeIn 0.15s var(--ease); }
+.modal { background: var(--neutral-0); border-radius: var(--radius-xl); width: 100%; max-width: 560px; padding: var(--space-8); max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow-xl); animation: slideUp 0.2s var(--ease-out); }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6); }
+.modal-title { font-size: 1.2rem; font-weight: 700; color: var(--neutral-900); }
+.modal-close { background: var(--neutral-100); border: none; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-md); cursor: pointer; color: var(--neutral-500); font-size: 1.1rem; font-weight: 600; transition: all var(--duration) var(--ease); }
+.modal-close:hover { background: var(--neutral-200); color: var(--neutral-800); }
+
+/* ── 13. Admin Sidebar ───────────────────────────────────────────────────── */
+.admin-sidebar { width: 248px; flex-shrink: 0; background: var(--neutral-900); min-height: calc(100vh - 68px); display: flex; flex-direction: column; position: sticky; top: 68px; height: calc(100vh - 68px); overflow-y: auto; }
+.admin-sidebar-header { padding: var(--space-5) var(--space-5) var(--space-4); border-bottom: 1px solid rgba(255,255,255,0.07); }
+.admin-sidebar-logo { color: white; font-weight: 800; font-size: 1rem; letter-spacing: -0.02em; }
+.admin-sidebar-sub { color: var(--neutral-400); font-size: 0.72rem; margin-top: 2px; text-transform: uppercase; letter-spacing: 0.08em; }
+.admin-sidebar-section { padding: var(--space-3) var(--space-3) var(--space-2); }
+.admin-sidebar-section-label { color: var(--neutral-500); font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 0 var(--space-2); margin-bottom: var(--space-1); }
+.admin-nav-link { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); color: var(--neutral-400); font-size: 0.875rem; font-weight: 500; border-radius: var(--radius-md); text-decoration: none; margin-bottom: 2px; transition: all var(--duration) var(--ease); }
+.admin-nav-link:hover { background: rgba(255,255,255,0.07); color: white; }
+.admin-nav-link.active { background: rgba(59,130,246,0.18); color: var(--brand-300); font-weight: 600; }
+.admin-nav-link .nav-icon { font-size: 1rem; flex-shrink: 0; }
+.admin-sidebar-footer { margin-top: auto; padding: var(--space-3) var(--space-3) var(--space-4); border-top: 1px solid rgba(255,255,255,0.07); }
+
+/* ── 14. Admin Layout ────────────────────────────────────────────────────── */
+.admin-layout { display: flex; min-height: calc(100vh - 68px); }
+.admin-content { flex: 1; padding: var(--space-8); overflow: hidden; min-width: 0; }
+.admin-page-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: var(--space-6); flex-wrap: wrap; gap: var(--space-3); }
+.admin-page-title { font-size: 1.6rem; font-weight: 800; color: var(--neutral-900); letter-spacing: -0.025em; }
+
+/* ── 15. Stat Cards ──────────────────────────────────────────────────────── */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-6); }
+.stat-card { background: var(--neutral-0); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-sm); border: 1px solid var(--neutral-100); position: relative; overflow: hidden; transition: all var(--duration-md) var(--ease); }
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--stat-color, var(--brand-500)); }
+.stat-icon { width: 40px; height: 40px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: var(--space-3); }
+.stat-value { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--neutral-900); }
+.stat-label { font-size: 0.8rem; font-weight: 500; color: var(--neutral-500); margin-top: var(--space-2); text-transform: uppercase; letter-spacing: 0.04em; }
+.stat-sub { font-size: 0.75rem; color: var(--neutral-400); margin-top: var(--space-1); }
